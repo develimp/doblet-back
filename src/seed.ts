@@ -160,6 +160,26 @@ async function seedData(app: ApiApplication) {
     isAuthorizationSigned: false,
   });
 
+  // Pepper lives alone in her own family. The e2e suite moves her in and out
+  // of the Stark family to exercise the family discount calculation, so she
+  // must start with a family of her own and no discount.
+  const pepperFamily = await familyRepo.create({discount: 0});
+
+  await memberRepo.create({
+    name: 'Pepper',
+    surname: 'Potts',
+    birthdate: '1980-05-29',
+    gender: 'F',
+    dni: '87654321B',
+    address: 'Stark Tower, 200 Park Avenue, New York, NY 10166',
+    phoneNumber: '600333444',
+    familyFk: pepperFamily.id,
+    categoryFk: categoryGeneral.id,
+    email: 'pepper.potts@example.com',
+    isRegistered: true,
+    isAuthorizationSigned: true,
+  });
+
   // Level 2: directDebit (-> member)
   const directDebit = await directDebitRepo.create({
     memberFk: member.id,
